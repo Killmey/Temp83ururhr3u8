@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Goldman SUCKS — Крипто-академия, которой нельзя доверять</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🦭</text></svg>">
+<style>
+  :root{
+    --bg:#0b0b0f; --bg2:#14141b; --card:#1b1b24; --line:#2a2a36;
+    --gold:#f5c542; --gold2:#ffdf7e; --red:#ff4d5e; --green:#29d17d;
+    --text:#f2f0ea; --muted:#9a98a6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:40px}
+  section{padding:90px 0}
+  .gold{color:var(--gold)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:16px;transition:transform .15s, box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-gold{background:linear-gradient(135deg,var(--gold),#e0a51c);color:#1a1300;box-shadow:0 8px 30px rgba(245,197,66,.25)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+
+  .ticker{background:#000;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;font:600 13px/1 ui-monospace,Consolas,monospace}
+  .ticker-track{display:inline-block;padding:10px 0;animation:scroll 40s linear infinite}
+  .ticker span{margin:0 22px}
+  .up{color:var(--green)} .down{color:var(--red)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(11,11,15,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-weight:900;font-size:22px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+  .logo .s{color:var(--gold)}
+  .logo small{font-size:11px;color:var(--muted);font-weight:500;text-decoration:line-through;margin-left:4px}
+  .links{display:flex;gap:24px;font-size:15px;color:var(--muted)}
+  .links a:hover{color:var(--gold)}
+  @media(max-width:900px){.links{display:none}}
+
+  .hero{padding:90px 0 70px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-200px -200px auto auto;width:700px;height:700px;background:radial-gradient(circle,rgba(245,197,66,.18),transparent 60%);pointer-events:none}
+  .hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+  .badge{display:inline-block;background:rgba(245,197,66,.12);color:var(--gold2);border:1px solid rgba(245,197,66,.3);padding:6px 14px;border-radius:999px;font-size:13px;margin-bottom:22px}
+  .hero h1{font-size:clamp(40px,6.5vw,76px);font-weight:900;margin-bottom:22px}
+  .hero h1 .strike{position:relative;color:var(--muted)}
+  .hero h1 .strike::after{content:"";position:absolute;left:-4%;right:-4%;top:52%;height:6px;background:var(--red);transform:rotate(-4deg);border-radius:4px}
+  .hero p{font-size:19px;color:#cfcdd8;max-width:560px;margin-bottom:32px}
+  .hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+  .stats{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+  .stats b{display:block;font-size:28px;color:var(--gold)}
+  .stats span{font-size:13px;color:var(--muted)}
+
+  .seal-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;text-align:center;position:relative}
+  .seal{font-size:130px;line-height:1;display:inline-block;animation:bob 3s ease-in-out infinite;cursor:pointer;user-select:none}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+  .ice{height:22px;background:linear-gradient(#e8f6ff,#9fd3f2);border-radius:50%;margin:-10px auto 18px;width:75%;opacity:.9}
+  .seal-card h3{font-size:20px;margin-bottom:6px}
+  .seal-card p{color:var(--muted);font-size:14px}
+  .speech{position:absolute;top:18px;right:18px;background:var(--gold);color:#1a1300;font-weight:700;font-size:13px;padding:8px 12px;border-radius:14px 14px 2px 14px;max-width:170px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+  .course{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;display:flex;flex-direction:column;transition:border-color .2s, transform .2s}
+  .course:hover{border-color:var(--gold);transform:translateY(-4px)}
+  .course .emoji{font-size:44px;margin-bottom:14px}
+  .course .tag{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+  .course h3{font-size:21px;margin-bottom:10px}
+  .course p{color:var(--muted);font-size:15px;flex:1;margin-bottom:18px}
+  .course ul{list-style:none;font-size:14px;margin-bottom:20px}
+  .course li{padding:4px 0;color:#cfcdd8}
+  .course li::before{content:"✦ ";color:var(--gold)}
+  .course .foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:16px}
+  .price{font-weight:800;font-size:20px}
+  .price s{color:var(--muted);font-size:14px;font-weight:500;margin-right:6px}
+  .mini{padding:10px 18px;font-size:14px}
+
+  .teachers{background:var(--bg2)}
+  .t-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+  .teacher{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:center}
+  .teacher.star{border-color:var(--gold)}
+  .avatar{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:50px;margin:0 auto 14px;background:radial-gradient(circle at 30% 30%,#3a3a4a,#1b1b24);border:2px solid var(--gold)}
+  .teacher h3{font-size:18px}
+  .teacher .role{color:var(--gold);font-size:13px;margin:4px 0 10px}
+  .teacher p{color:var(--muted);font-size:14px}
+  .nick{display:inline-block;font:600 12px/1 ui-monospace,Consolas,monospace;color:#8fd3ff;background:rgba(143,211,255,.1);border:1px solid rgba(143,211,255,.25);padding:5px 10px;border-radius:8px;margin:6px 0 4px}
+  .teacher .exp{margin-top:12px;font-size:12px;font-weight:700;color:var(--gold2);background:rgba(245,197,66,.1);border-radius:999px;padding:6px 10px;display:inline-block}
+
+  .p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+  .phone{background:#f4f6f9;color:#111;border-radius:30px;padding:16px 16px 22px;border:8px solid #222;box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative;transform:rotate(var(--r,0deg));transition:transform .2s}
+  .phone:hover{transform:rotate(0) scale(1.03)}
+  .phone .bar{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#333;margin-bottom:14px}
+  .phone .bank{font-weight:900;font-size:15px;margin-bottom:16px}
+  .phone .ok{width:58px;height:58px;border-radius:50%;background:#29d17d;color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 10px}
+  .phone .lbl{text-align:center;font-size:12px;color:#666}
+  .phone .sum{text-align:center;font-size:26px;font-weight:900;margin:4px 0 14px;letter-spacing:-.02em}
+  .phone .row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 0;border-top:1px solid #e2e5ea}
+  .phone .row span:first-child{color:#777}
+  .phone .row span:last-child{font-weight:600;text-align:right;max-width:62%}
+  .phone .stamp{position:absolute;bottom:60px;right:-8px;transform:rotate(-18deg);border:3px solid var(--red);color:var(--red);font-weight:900;font-size:13px;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.88);text-transform:uppercase}
+  .phone .cap{margin-top:14px;font-size:12px;color:#555;text-align:center;font-style:italic}
+
+  .l-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+  .life{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s}
+  .life:hover{transform:translateY(-4px)}
+  .life .pic{height:170px;display:grid;place-items:center;font-size:96px;text-shadow:0 10px 30px rgba(0,0,0,.4)}
+  .life .body{padding:22px}
+  .life h3{font-size:20px;margin-bottom:8px}
+  .life p{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .chip{display:inline-block;font-size:12px;font-weight:700;background:rgba(245,197,66,.12);color:var(--gold2);padding:5px 12px;border-radius:999px}
+  .ban{display:flex;gap:30px;align-items:flex-start;background:repeating-linear-gradient(45deg,#1b1b24,#1b1b24 18px,#22161a 18px,#22161a 36px);border:2px solid var(--red);border-radius:28px;padding:40px}
+  @media(max-width:700px){.ban{flex-direction:column}}
+  .ban-icon{font-size:80px;line-height:1}
+  .ban p{color:#cfcdd8}
+  .red{color:var(--red)}
+
+  .calc{background:linear-gradient(135deg,#1d1a10,#14141b);border:1px solid rgba(245,197,66,.3);border-radius:28px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  @media(max-width:820px){.calc{grid-template-columns:1fr}}
+  .calc label{display:block;font-size:14px;color:var(--muted);margin:14px 0 6px}
+  .calc input,.calc select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#0e0e13;color:var(--text);font-size:16px}
+  .calc input:focus,.calc select:focus{outline:2px solid var(--gold);border-color:transparent}
+  .result{background:#0e0e13;border:1px dashed var(--line);border-radius:20px;padding:28px;min-height:220px}
+  .result .big{font-size:40px;font-weight:900;margin:6px 0}
+  .result .note{color:var(--muted);font-size:14px}
+
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;position:relative}
+  .plan.hot{border:2px solid var(--gold);transform:scale(1.03);box-shadow:0 20px 60px rgba(245,197,66,.12)}
+  .plan .ribbon{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1a1300;font-size:12px;font-weight:800;padding:5px 14px;border-radius:999px;white-space:nowrap}
+  .plan h3{font-size:22px;margin-bottom:4px}
+  .plan .what{color:var(--muted);font-size:14px;margin-bottom:20px}
+  .plan .cost{font-size:40px;font-weight:900;margin-bottom:4px}
+  .plan .cost small{font-size:15px;color:var(--muted);font-weight:500}
+  .plan ul{list-style:none;margin:22px 0 26px;font-size:15px}
+  .plan li{padding:6px 0;border-bottom:1px solid var(--line)}
+  .plan li.no{color:var(--muted);text-decoration:line-through}
+  .plan .btn{width:100%;justify-content:center}
+
+  .reviews{background:var(--bg2)}
+  .r-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+  .review{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+  .stars{color:var(--gold);margin-bottom:10px}
+  .review p{font-size:15px;margin-bottom:14px}
+  .review .who{font-size:13px;color:var(--muted)}
+  .fake-note{font-size:12px;color:var(--muted);margin-top:18px;font-style:italic}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin-bottom:12px}
+  summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--gold);font-size:22px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--muted);margin-top:12px}
+
+  .signup{text-align:center}
+  .signup form{display:flex;gap:12px;max-width:560px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .signup input{flex:1;min-width:240px;padding:15px 20px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  footer .disc{max-width:640px}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;place-items:center;z-index:100;padding:20px}
+  .modal.show{display:grid}
+  .modal-box{background:var(--card);border:1px solid var(--gold);border-radius:24px;padding:36px;max-width:460px;text-align:center;animation:pop .3s ease}
+  @keyframes pop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-box .e{font-size:70px}
+  .modal-box h3{font-size:24px;margin:10px 0}
+  .modal-box p{color:var(--muted);margin-bottom:22px}
+
+  .coin{position:fixed;top:-60px;font-size:30px;pointer-events:none;z-index:90;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">🦭 Goldman <span class="s">SUCKS</span><small>Sachs</small></a>
+    <div class="links">
+      <a href="#courses">Курсы</a>
+      <a href="#teachers">Преподаватели</a>
+      <a href="#payouts">Выплаты</a>
+      <a href="#lifestyle">Лайфстайл</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#pricing">Цены</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#signup" class="btn btn-gold mini">Потерять деньги</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge">🏆 Крипто-академия №1 по версии нас самих</span>
+      <h1>Инвестируй как <span class="strike">профессионал</span> <span class="gold">тюлень</span></h1>
+      <p>Goldman SUCKS — первая академия, где тебя научат покупать на пике, продавать на дне и объяснять жене, что это «долгосрочная стратегия». Преподаватели — легенды. Результаты — легендарные. Деньги — легендарно исчезают.</p>
+      <div class="cta">
+        <a href="#courses" class="btn btn-gold">Выбрать курс 🚀</a>
+        <button class="btn btn-ghost" id="rainBtn">Запустить денежный дождь 💸</button>
+      </div>
+      <div class="stats">
+        <div><b>-97%</b><span>средний ROI выпускников</span></div>
+        <div><b>12 400</b><span>тюленей на льдине HODL</span></div>
+        <div><b>0</b><span>лицензий регулятора</span></div>
+      </div>
+    </div>
+    <div class="seal-card">
+      <div class="speech" id="speech">Арф! Покупай дно! 🐟</div>
+      <div class="seal" id="seal" title="Погладь тюленя">🦭</div>
+      <div class="ice"></div>
+      <h3>Сэр Тюлень Голдман III</h3>
+      <div class="nick">@CryptoMitya</div>
+      <p>Главный аналитик. Лежит на льдине с 2017 года и ни разу не продал. Нажми на него — он даст совет.</p>
+    </div>
+  </div>
+</header>
+
+<section id="courses">
+  <div class="wrap">
+    <h2>Наши <span class="gold">курсы</span></h2>
+    <p class="sub">Каждый курс разработан так, чтобы ты чувствовал себя гением ровно до первой сделки.</p>
+    <div class="grid">
+
+      <div class="course">
+        <div class="emoji">🍊</div>
+        <div class="tag">Бестселлер · Лучший курс в истории, поверьте</div>
+        <h3>Covfefe Trading 101</h3>
+        <p>Курс от «Дяди Дональда». Никто не знает, что такое covfefe, но все на нём заработали. Ну, почти все. Ну, он.</p>
+        <ul>
+          <li>Как выпустить собственный мемкоин за выходные</li>
+          <li>Строим стену от медвежьего рынка (и заставляем медведей за неё заплатить)</li>
+          <li>Банкротство как бизнес-стратегия: 6 кейсов</li>
+          <li>КАПСЛОК в твитах как технический анализ</li>
+        </ul>
+        <div class="foot"><div class="price"><s>$999</s>$4 999</div><button class="btn btn-gold mini buy" data-c="Covfefe Trading 101">Купить</button></div>
+      </div>
+
+      <div class="course">
+        <div class="emoji">😴</div>
+        <div class="tag">Для терпеливых</div>
+        <h3>Sleepy HODL: искусство не просыпаться</h3>
+        <p>Дедушка Джо докажет, что лучшая стратегия — уснуть на дне рынка и проснуться на пике. Или в другом кабинете. Никто не уверен.</p>
+        <ul>
+          <li>Как не паниковать (потому что ты спишь)</li>
+          <li>Мороженое как инструмент хеджирования 🍦</li>
+          <li>«Слушай, парень...»: 40 часов отступлений от темы</li>
+          <li>Бонус: как пожать руку воздуху на конференции</li>
+        </ul>
+        <div class="foot"><div class="price">$2 024</div><button class="btn btn-gold mini buy" data-c="Sleepy HODL">Купить</button></div>
+      </div>
+
+      <div class="course">
+        <div class="emoji">🦭</div>
+        <div class="tag">Эксклюзив академии</div>
+        <h3>Seal of Approval: стратегия тюленя</h3>
+        <p>Сэр Тюлень Голдман III делится секретом: лежи, жуй рыбу, не смотри на график. Тюлени пережили ледниковый период — переживут и крипто-зиму.</p>
+        <ul>
+          <li>Пассивный доход: 18 часов сна в сутки</li>
+          <li>Анализ рынка методом «Арф» и «Арф-арф»</li>
+          <li>Как шлёпнуть ластом по кнопке «Купить» без сожалений</li>
+          <li>Диверсификация: селёдка, скумбрия, мойва</li>
+        </ul>
+        <div class="foot"><div class="price">🐟 3 рыбины</div><button class="btn btn-gold mini buy" data-c="Seal of Approval">Купить</button></div>
+      </div>
+
+      <div class="course">
+        <div class="emoji">🧙‍♂️</div>
+        <div class="tag">Авторский курс · 37 лет опыта</div>
+        <h3>Крипто-магия от Гуру</h3>
+        <p>КриптоТюленьГуруМаг раскрывает тайные знания, накопленные за 37 лет торговли (ему 24). Таро, натальная карта биткоина и свечи. Японские. И восковые.</p>
+        <ul>
+          <li>Гадание на свечах: японских и восковых</li>
+          <li>Ретроградный Меркурий и падение эфира</li>
+          <li>Как торговать в прошлой жизни (опыт Гуру)</li>
+          <li>Заговор на памп (читать шёпотом)</li>
+        </ul>
+        <div class="foot"><div class="price">$3 700</div><button class="btn btn-gold mini buy" data-c="Крипто-магия от Гуру">Купить</button></div>
+      </div>
+
+      <div class="course">
+        <div class="emoji">🚀</div>
+        <div class="tag">Волатильность 10/10</div>
+        <h3>Твитни и пампни</h3>
+        <p>Курс от «Илона». Один пост в три часа ночи — и цена взлетает. Второй пост — и она уже на Марсе. К сожалению, в обратном направлении.</p>
+        <ul>
+          <li>Как назвать монету в честь собаки и стать миллиардером</li>
+          <li>Покупаем соцсеть, чтобы твитить ещё больше</li>
+          <li>Взорвавшаяся ракета — это тоже «успешный тест»</li>
+        </ul>
+        <div class="foot"><div class="price">$420.69</div><button class="btn btn-gold mini buy" data-c="Твитни и пампни">Купить</button></div>
+      </div>
+
+      <div class="course">
+        <div class="emoji">🧔</div>
+        <div class="tag">Практика · 15 лет опыта</div>
+        <h3>Миллион за один день с Костей</h3>
+        <p>Костя 15 лет в трейдинге и знает всё. Покажет ту самую сделку на 1 000 000,00 — и ещё 14 лет на демо-счёте, о которых лучше не спрашивать.</p>
+        <ul>
+          <li>Как сделать скриншот выплаты (практикум)</li>
+          <li>Ламбо в аренду на 1 час для фото</li>
+          <li>«Пиши в личку +»: воронка продаж</li>
+        </ul>
+        <div class="foot"><div class="price">$1 500</div><button class="btn btn-gold mini buy" data-c="Миллион с Костей">Купить</button></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="teachers" id="teachers">
+  <div class="wrap">
+    <h2>Наши <span class="gold">«эксперты»</span></h2>
+    <p class="sub">Любое сходство с реальными людьми — сатира. Любое сходство с реальной прибылью — случайность.</p>
+    <div class="t-grid">
+      <div class="teacher star"><div class="avatar">🧙‍♂️</div><h3>КриптоТюленьГуруМаг</h3><div class="role">Основатель · опыт 37 лет</div><p>Ему 24. Начал торговать за 13 лет до рождения — через крипто-маму. Видел биткоин, когда тот был ещё идеей в голове Сатоши. Точнее, сам ему эту идею подкинул. Так он говорит.</p><div class="exp">🎂 24 года · 📈 37 лет опыта</div></div>
+      <div class="teacher star"><div class="avatar">🧔</div><h3>Костя</h3><div class="nick">@miraCrtyptoMaster67yo</div><div class="role">Старший трейдер · опыт 15 лет</div><p>15 лет в трейдинге. Из них 14 — на демо-счёте. Ник на бирже придумал сам: «mira» — потому что мир, «67yo» — потому что мудрость. Опечатку в «Crtypto» не исправляет — говорит, это для анонимности. Но последний год — настоящий: вывел тот самый 1 000 000,00 (скриншот ниже, не проверяйте).</p><div class="exp">📈 15 лет опыта · 1 удачная сделка</div></div>
+      <div class="teacher"><div class="avatar">🍊</div><h3>Дядя Дональд</h3><div class="role">Декан факультета «Лучших сделок»</div><p>Говорит, что знает крипту лучше всех. Лучше всех. Тремендус. Люди подходят со слезами на глазах и говорят: «Сэр, ваш курс — невероятный».</p></div>
+      <div class="teacher"><div class="avatar">🍦</div><h3>Дедушка Джо</h3><div class="role">Профессор долгосрочного HODL</div><p>Инвестирует с 1942 года. Помнит цену биткоина, когда тот стоил пятак. На самом деле не помнит, но рассказывает очень убедительно.</p></div>
+      <div class="teacher"><div class="avatar">🦭</div><h3>Сэр Тюлень Голдман III</h3><div class="nick">@CryptoMitya</div><div class="role">Главный аналитик, единственный в плюсе</div><p>На бирже известен как CryptoMitya — топ-1 лидерборда третий год подряд, и никто не знает, что это тюлень. Никогда не продаёт, потому что у него нет пальцев. Именно поэтому его портфель — лучший в академии. Платим ему рыбой.</p></div>
+      <div class="teacher"><div class="avatar">🚀</div><h3>Илон</h3><div class="role">Приглашённый лектор (опаздывает на 6 лет)</div><p>Обещал прийти на лекцию «в следующем квартале». В каком именно — не уточнил.</p></div>
+      <div class="teacher"><div class="avatar">🦭</div><h3>Тюлениха Валентина</h3><div class="role">Риск-менеджмент</div><p>Её стоп-лосс — ледяная вода. Ныряет при падении на 5%, выныривает при росте на 5%. Эффективнее любого бота.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="payouts">
+  <div class="wrap">
+    <h2>Выплаты учеников: <span class="gold">1 000 000,00</span> 💰</h2>
+    <p class="sub">100% настоящие скриншоты*. Каждый наш ученик зарабатывает ровно 1 000 000,00. Не 999 999. Не 1 000 001. Ровно миллион. Каждый раз. Подозрительно? Нет, это стабильность.</p>
+    <div class="p-grid" id="payoutGrid"></div>
+    <p class="fake-note">* Нарисованы тюленем в Paint за 5 минут. Тюлень-Банка не существует. Банковскую лицензию съели вместе с селёдкой. Если кто-то в жизни показывает вам такие «скриншоты выплат» — бегите.</p>
+  </div>
+</section>
+
+<section id="lifestyle" class="teachers">
+  <div class="wrap">
+    <h2>Лайфстайл <span class="gold">выпускника</span> 🛥️</h2>
+    <p class="sub">Вот что ждёт тебя после курса. Ну, на фото. Фото — это тоже владение. Морально.</p>
+    <div class="l-grid">
+      <div class="life"><div class="pic" style="background:linear-gradient(160deg,#0b4f7a,#2fa8d8)">🛥️</div><div class="body"><h3>Мегаяхта «HODL-1»</h3><p>80 метров роскоши, джакузи и бар. Арендована на 15 минут для сторис. Капитан — тюлень. Отплываем, когда биткоин будет по $1 000 000,00.</p><span class="chip">💸 Аренда: 3 зарплаты/час</span></div></div>
+      <div class="life"><div class="pic" style="background:linear-gradient(160deg,#2b2b2b,#6b6b6b)">🚁</div><div class="body"><h3>Вертолёт Гуру</h3><p>КриптоТюленьГуруМаг летает на работу только на вертолёте. Радиоуправляемом. Но с золотыми лопастями. 37 лет опыта пилотирования (ему 24).</p><span class="chip">🎮 Работает от 4 батареек АА</span></div></div>
+      <div class="life"><div class="pic" style="background:linear-gradient(160deg,#5c3d00,#f5c542)">🏎️</div><div class="body"><h3>Lambo Кости</h3><p>Жёлтая Lamborghini — фирменный знак Кости. Взята в аренду на час, из них 55 минут он искал ракурс. В салоне — запах селёдки и успеха.</p><span class="chip">📸 1 час · 400 фото · 0 км</span></div></div>
+      <div class="life"><div class="pic" style="background:linear-gradient(160deg,#ff7eb6,#b388ff)">💅</div><div class="body"><h3>Фембои на палубе</h3><p>Наш элитный отдел клиентского сервиса: фембои в кошачьих ушках и розовых гольфах разносят коктейли на яхте и закрывают продажи лучше любого трейдера. Конверсия +∞%. Единственный отдел академии в плюсе (кроме тюленя).</p><span class="chip">🎀 Uwu-менеджмент рисков</span></div></div>
+      <div class="life"><div class="pic" style="background:linear-gradient(160deg,#1b5e20,#29d17d)">🏝️</div><div class="body"><h3>Вилла на Бали</h3><p>Вид на океан, бассейн, пальмы. Принадлежит другому человеку. Мы просто встали у забора и сфотографировались. Охрана была недовольна.</p><span class="chip">🚧 Вид через забор</span></div></div>
+      <div class="life"><div class="pic" style="background:linear-gradient(160deg,#0d1b2a,#4a6fa5)">🛩️</div><div class="body"><h3>Частный джет</h3><p>Летаем только частным бортом. Фото сделано в павильоне за $30, где интерьер джета из фанеры. Но кто проверит? Арф.</p><span class="chip">✈️ Фанера премиум-класса</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="women">
+  <div class="wrap">
+    <div class="ban">
+      <div class="ban-icon">🚫👩</div>
+      <div>
+        <h2>Женщинам вход в крипту <span class="red">запрещён</span>*</h2>
+        <p>Это официальная политика академии. Почему? Наши аналитики провели исследование и выяснили страшное: женщины не покупают мемкоин в 3 часа ночи по совету Кости, не берут кредит под 40% на «верняк», не верят, что Гуру 37 лет опыта, и спрашивают «а где отчётность?». Из-за этого средний ROI академии падает с -97% до вполне приличных цифр, и мы выглядим как нормальная компания. Такое мы допустить не можем.</p>
+        <p class="fake-note" style="margin-top:10px">* Шутка максимально плохая, мы знаем. На самом деле любой может потерять деньги в крипте — у нас полное равенство. Тюлениха Валентина, кстати, единственная в отделе риск-менеджмента, и поэтому он вообще существует.</p>
+        <button class="btn btn-ghost mini" id="womanBtn" style="margin-top:14px">Я женщина, пустите! 🙋‍♀️</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <div class="calc">
+      <div>
+        <h2>Калькулятор <span class="gold">прибыли</span> 📉</h2>
+        <p class="sub" style="margin-bottom:10px">Введи сумму и выбери стратегию. Наш алгоритм (тюлень) рассчитает твоё будущее.</p>
+        <label for="amount">Сколько не жалко ($)</label>
+        <input id="amount" type="number" value="1000" min="1">
+        <label for="strategy">Стратегия</label>
+        <select id="strategy">
+          <option value="trump">🍊 Covfefe-памп (купить мемкоин президента)</option>
+          <option value="biden">😴 Sleepy HODL (уснуть на 4 года)</option>
+          <option value="seal">🦭 Стратегия тюленя (лежать на льдине)</option>
+          <option value="guru">🧙‍♂️ Спросить у КриптоТюленьГуруМага</option>
+          <option value="kostya">🧔 Повторить сделку Кости</option>
+          <option value="elon">🚀 Ждать твит Илона</option>
+          <option value="wife">💍 Сказать жене, что это «депозит»</option>
+        </select>
+        <div style="margin-top:22px"><button class="btn btn-gold" id="calcBtn">Рассчитать 🔮</button></div>
+      </div>
+      <div class="result" id="result">
+        <div class="note">Здесь появится прогноз. Тюлень уже готовит ласты.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <h2>Тарифы, которые <span class="gold">кусаются</span></h2>
+    <p class="sub">Оплата в любой валюте, кроме той, что у тебя ещё осталась.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>🐟 Мойва</h3>
+        <div class="what">Для тех, кто «просто посмотреть»</div>
+        <div class="cost">$9 <small>/ навсегда</small></div>
+        <ul>
+          <li>1 курс на выбор</li>
+          <li>Доступ в чат «Мы все в минусе»</li>
+          <li>Наклейка «Я HODL»</li>
+          <li class="no">Возврат денег</li>
+        </ul>
+        <button class="btn btn-ghost buy" data-c="тариф Мойва">Выбрать</button>
+      </div>
+      <div class="plan hot">
+        <span class="ribbon">🔥 MAGA — Make Assets Great Again</span>
+        <h3>🍊 Золотая башня</h3>
+        <div class="what">Всё позолочено, даже убытки</div>
+        <div class="cost">$1 776 <small>/ год</small></div>
+        <ul>
+          <li>Все 6 курсов</li>
+          <li>Личный звонок от двойника Дональда</li>
+          <li>Личная консультация Кости (15 лет опыта!)</li>
+          <li>Сертификат «Лучший инвестор, поверьте»</li>
+          <li class="no">Возврат денег</li>
+        </ul>
+        <button class="btn btn-gold buy" data-c="тариф Золотая башня">Хочу золото</button>
+      </div>
+      <div class="plan">
+        <h3>🦭 Бриллиантовые ласты</h3>
+        <div class="what">Для настоящих тюленей рынка</div>
+        <div class="cost">1 BTC <small>/ сеанс</small></div>
+        <ul>
+          <li>Всё из «Золотой башни»</li>
+          <li>Ужин с Сэром Тюленем (меню: сырая селёдка)</li>
+          <li>Личное гадание от Гуру (37 лет опыта, 24 года)</li>
+          <li>Собственная льдина в Антарктиде</li>
+          <li class="no">Возврат денег (тюлень съел)</li>
+        </ul>
+        <button class="btn btn-ghost buy" data-c="тариф Бриллиантовые ласты">Арф!</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews">
+  <div class="wrap">
+    <h2>Отзывы <span class="gold">выпускников</span></h2>
+    <p class="sub">Настоящие, как обещания в предвыборной кампании.</p>
+    <div class="r-grid">
+      <div class="review"><div class="stars">★★★★★</div><p>«Прошёл Covfefe Trading. Теперь у меня 4 миллиона монет $COVFEFE. Стоимость — $3.12. Всего. Но ощущения — на миллиард!»</p><div class="who">— Виталик, Житомир, теперь живёт в машине</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>«Курс Sleepy HODL изменил мою жизнь. Я уснул в 2021, проснулся в 2025 — а портфель на том же уровне. Стабильность!»</p><div class="who">— Оксана, Львов, до сих пор немного сонная</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>«Арф. Арф-арф. 🐟🐟🐟»</p><div class="who">— Тюлень Борис, Чёрное море, x340 за год</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>«Гуру сказал, что в прошлой жизни я был китом. Купил на все. Теперь я в этой жизни планктон.»</p><div class="who">— Дмитрий, Харьков</div></div>
+      <div class="review"><div class="stars">★☆☆☆☆</div><p>«Купил тариф „Бриллиантовые ласты“. Получил льдину. Она растаяла. Поддержка ответила „арф“. Но всё равно рекомендую.»</p><div class="who">— Андрей, Одесса</div></div>
+      <div class="review"><div class="stars">★★★★★</div><p>«Сказал жене, что это депозит. Теперь я сам — депозит. На диване у мамы.»</p><div class="who">— Олег, Днепр</div></div>
+    </div>
+    <p class="fake-note">* Все отзывы выдуманы. Все люди выдуманы. Тюлень Борис — настоящий, но на связь не выходит.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap" style="max-width:820px">
+    <h2>Частые <span class="gold">вопросы</span></h2>
+    <p class="sub">Ответы проверены тюленем.</p>
+    <details><summary>Вы связаны с Goldman Sachs?</summary><p>Нет. Они — Sachs. Мы — SUCKS. Почувствуйте разницу. Хотя по итогам некоторых лет её сложно заметить.</p></details>
+    <details><summary>Вы гарантируете прибыль?</summary><p>Гарантируем! Нам. С ваших денег. Ваша прибыль — это опыт, а опыт, как известно, бесценен (потому что стоит всех ваших денег).</p></details>
+    <details><summary>Как у Гуру может быть 37 лет опыта, если ему 24?</summary><p>Крипто-год идёт за полтора. Плюс прошлые жизни. Плюс он торговал во сне. Не задавайте Гуру неудобных вопросов — он может проклясть ваш портфель.</p></details>
+    <details><summary>Почему маскот — тюлень?</summary><p>Потому что тюлень — идеальный инвестор: толстый слой жира от волатильности, не читает новости, спит на льду и не имеет пальцев, чтобы в панике нажать «Продать». Быки и медведи — для слабаков.</p></details>
+    <details><summary>Трамп и Байден правда преподают?</summary><p>Конечно, нет. Это пародийные персонажи. Настоящие вряд ли согласились бы сидеть в одном Zoom-звонке. Хотя за правильную цену — кто знает.</p></details>
+    <details><summary>Как вернуть деньги?</summary><p>Напишите заявление, заверните его в селёдку и бросьте в Северный Ледовитый океан. Наш отдел поддержки (тюлень) рассмотрит его в течение 3–5 ледниковых периодов.</p></details>
+    <details><summary>Это финансовый совет?</summary><p>Нет. Это шутка. Если вы принимаете финансовые решения на основе сайта с тюленем — нам всем надо серьёзно поговорить.</p></details>
+  </div>
+</section>
+
+<section class="signup" id="signup">
+  <div class="wrap">
+    <div style="font-size:70px">🦭</div>
+    <h2>Готов стать <span class="gold">тюленем</span>?</h2>
+    <p class="sub" style="margin:0 auto 30px">Оставь email — и мы пришлём тебе бесплатный урок «Как не покупать курсы на таких сайтах».</p>
+    <form id="form">
+      <input type="email" placeholder="tvoy@email.com" required>
+      <button class="btn btn-gold" type="submit">Записаться на льдину</button>
+    </form>
+    <p style="color:var(--muted);font-size:12px;margin-top:12px">Ничего никуда не отправляется. Даже тюленю.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="logo" style="margin-bottom:8px">🦭 Goldman <span class="s">SUCKS</span></div>
+      <div>© 2026 Goldman SUCKS Academy. Зарегистрировано на льдине №47, Антарктида.</div>
+    </div>
+    <div class="disc">⚠️ Это пародийный сайт. Не имеет никакого отношения к Goldman Sachs, Дональду Трампу, Джо Байдену, Илону Маску или кому-либо ещё. Не является финансовым советом. Курсов не существует, купить их невозможно, «выплаты» нарисованы, а тюлень не ответит на ваши письма. Криптовалюты — это рискованно. Тюлени — это мило.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="e" id="mEmoji">🦭</div>
+    <h3 id="mTitle">Поздравляем!</h3>
+    <p id="mText"></p>
+    <button class="btn btn-gold" id="mClose">Арф, понял</button>
+  </div>
+</div>
+
+<script>
+// бегущая строка
+const coins = [
+  ["$COVFEFE","+4 700%",1],["$SLEEPYJOE","-12%",0],["$SEAL","+340%",1],["$ARF","+69%",1],
+  ["$MALARKEY","-88%",0],["$DOGE","+0.01%",1],["$MAGA","-63%",0],["$ICEFLOE","-31% (тает)",0],
+  ["$HERRING","+12%",1],["$BTC","Снова -20%",0],["$GURU","+37 лет",1],["🏆 Топ-1 лидерборда: CryptoMitya","+340%",1],["miraCrtyptoMaster67yo","ликвидирован",0],["$KOSTYA","+1 000 000,00",1],["$MARS","+1 год до запуска",1]
+];
+const t = coins.map(c=>`<span>${c[0]} <b class="${c[2]?'up':'down'}">${c[2]?'▲':'▼'} ${c[1]}</b></span>`).join("");
+document.getElementById("ticker").innerHTML = t + t;
+
+// «скриншоты» выплат
+const payouts = [
+  {bank:"🦭 Тюлень-Банк",cur:"$",to:"miraCrtyptoMaster67yo",from:"Goldman SUCKS Academy",date:"01.04.2026",note:"Выплата за курс «Твитни и пампни»",stamp:"Настоящее!!",cap:"Костя: «15 лет опыта окупились за 1 день»",r:"-3deg",time:"9:41"},
+  {bank:"🧙‍♂️ КриптоМаг Pay",cur:"₽",to:"КриптоТюленьГуруМаг",from:"Сам себе",date:"31.02.2026",note:"Возврат долга от мамы",stamp:"Не фотошоп",cap:"Гуру: «Первая выплата за 37 лет. Мне 24.»",r:"2deg",time:"4:20"},
+  {bank:"🍊 Covfefe Wallet",cur:"🐟 ",to:"CryptoMitya 🦭",from:"Дядя Дональд",date:"13.13.2026",note:"Лучшая выплата в истории. Tremendous.",stamp:"Селёдкой",cap:"CryptoMitya: «Арф!» (1 000 000,00 селёдок)",r:"-1.5deg",time:"12:00"},
+  {bank:"😴 Sleepy Bank",cur:"$",to:"Оксана Л.",from:"Дедушка Джо",date:"Когда-то в 1987",note:"Статус: в обработке с 2021 года",stamp:"Ожидает",cap:"Оксана: «Скоро придёт, Джо обещал»",r:"3deg",time:"23:59"}
+];
+document.getElementById("payoutGrid").innerHTML = payouts.map(p=>`
+  <div class="phone" style="--r:${p.r}">
+    <div class="bar"><span>${p.time}</span><span>📶 🔋 100%</span></div>
+    <div class="bank">${p.bank}</div>
+    <div class="ok">✓</div>
+    <div class="lbl">Зачисление успешно</div>
+    <div class="sum">+${p.cur}1 000 000,00</div>
+    <div class="row"><span>Получатель</span><span>${p.to}</span></div>
+    <div class="row"><span>Отправитель</span><span>${p.from}</span></div>
+    <div class="row"><span>Дата</span><span>${p.date}</span></div>
+    <div class="row"><span>Назначение</span><span>${p.note}</span></div>
+    <div class="row"><span>Комиссия</span><span>3 рыбины 🐟</span></div>
+    <div class="stamp">${p.stamp}</div>
+    <div class="cap">${p.cap}</div>
+  </div>`).join("");
+
+// советы тюленя
+const tips = [
+  "Арф! Покупай дно! 🐟","Не продавай. У меня нет пальцев — и я в плюсе.","Рынок упал? Я тоже лежу. Нормально.",
+  "Лучший индикатор — селёдка.","Covfefe? Арф-арф.","Спи. Проснёшься богатым. Или нет.",
+  "Диверсифицируй: мойва + скумбрия.","Я пережил ледниковый период. Переживу и медвежий рынок.",
+  "Илон твитнул? Ныряю.","HODL — это просто «лежать» по-английски.","Гуру говорит, я в прошлой жизни был китом. Арф."
+];
+const seal = document.getElementById("seal"), speech = document.getElementById("speech");
+seal.addEventListener("click", ()=>{
+  speech.textContent = tips[Math.floor(Math.random()*tips.length)];
+  seal.style.transform = "scale(1.2) rotate(-10deg)";
+  setTimeout(()=>seal.style.transform="",200);
+  rain(6,"🐟");
+});
+
+// денежный дождь
+function rain(n=30, set){
+  const pool = set ? [set] : ["💸","🪙","💰","🦭","🍊","🐟"];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");
+    c.className="coin";
+    c.textContent=pool[Math.floor(Math.random()*pool.length)];
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(2+Math.random()*3)+"s";
+    c.style.animationDelay=(Math.random()*1.2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),6000);
+  }
+}
+document.getElementById("rainBtn").addEventListener("click",()=>rain(40));
+
+// калькулятор
+const fmt = n => "$"+Math.round(n).toLocaleString("ru-RU");
+document.getElementById("calcBtn").addEventListener("click",()=>{
+  const a = Math.max(1, +document.getElementById("amount").value || 0);
+  const s = document.getElementById("strategy").value;
+  const r = {
+    trump:{v:a*0.03, e:"🍊", c:"down", n:"Первый день: x50. Второй день: президент продал свою долю. Третий день: ты — владелец исторического артефакта. Тремендус."},
+    biden:{v:a*1.02, e:"😴", c:"up", n:"+2% за 4 года. Инфляция съела 18%. Зато ты хорошо выспался, а это бесценно."},
+    seal:{v:a*3.4, e:"🦭", c:"up", n:"Тюлень в плюсе! Потому что ничего не делал. Вывод академии: будь как тюлень. Комиссия академии — 3 рыбины."},
+    guru:{v:a*0.37, e:"🧙‍♂️", c:"down", n:"Гуру посмотрел на твою натальную карту и сказал, что Меркурий ретроградный. Деньги ушли в астрал. Опыт — 37 лет."},
+    kostya:{v:1000000, e:"🧔", c:"up", n:"Ровно 1 000 000,00! Правда, только на скриншоте. На счёте — как у Кости первые 14 лет."},
+    elon:{v:a*(Math.random()<.5?0.1:7), e:"🚀", c:null, n:"Результат зависит от того, что Илон съел на завтрак. Мы не контролируем. Он тоже."},
+    wife:{v:0, e:"💍", c:"down", n:"Деньги: $0. Брак: на паузе. Диван у мамы: удобный. Зато теперь есть время на ещё один наш курс!"}
+  }[s];
+  const cls = r.c || (r.v>=a?"up":"down");
+  const diff = ((r.v/a-1)*100).toFixed(0);
+  document.getElementById("result").innerHTML =
+    `<div style="font-size:46px">${r.e}</div>
+     <div class="note">Через год у тебя будет:</div>
+     <div class="big ${cls}">${s==="kostya"?"1 000 000,00":fmt(r.v)}</div>
+     <div class="${cls}" style="font-weight:700;margin-bottom:10px">${diff>0?"+":""}${diff}%</div>
+     <div class="note">${r.n}</div>`;
+  if(cls==="up") rain(15,"💸");
+});
+
+// модалка
+const modal=document.getElementById("modal");
+function openModal(e,title,text){
+  document.getElementById("mEmoji").textContent=e;
+  document.getElementById("mTitle").textContent=title;
+  document.getElementById("mText").textContent=text;
+  modal.classList.add("show");
+}
+document.getElementById("mClose").onclick=()=>modal.classList.remove("show");
+modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+
+const buyMsgs=[
+  "Твои деньги уже на пути в офшор на льдине. Тюлень подтверждает транзакцию ластом.",
+  "Покупка обработана! Курс придёт, как только Илон полетит на Марс.",
+  "Поздравляем! Ты только что совершил лучшую сделку в истории. Может, даже в истории всего мира.",
+  "Оплата прошла. Дедушка Джо уже засыпает, чтобы подготовить для тебя первый урок.",
+  "Костя уже делает скриншот твоей оплаты для раздела «Выплаты»."
+];
+document.querySelectorAll(".buy").forEach(b=>b.addEventListener("click",()=>{
+  rain(25);
+  openModal("🦭","Ты купил «"+b.dataset.c+"»!", buyMsgs[Math.floor(Math.random()*buyMsgs.length)]+" (Шутим — это пародия, ничего не списано 😉)");
+}));
+const womanMsgs=[
+  "Доступ запрещён. Причина: слишком высокая финансовая грамотность. Попробуйте снова, когда захотите купить $COVFEFE на все сбережения.",
+  "Система обнаружила, что вы спросили про риски. Бро-фильтр не пройден. Тюлениха Валентина одобряет.",
+  "Ошибка 403: вы не поверили Гуру. Это подозрительно разумно."
+];
+document.getElementById("womanBtn").addEventListener("click",()=>{
+  openModal("🙅‍♂️","Отказано!",womanMsgs[Math.floor(Math.random()*womanMsgs.length)]+" (Шутка! Добро пожаловать — тут все одинаково теряют деньги 😄)");
+});
+document.getElementById("form").addEventListener("submit",e=>{
+  e.preventDefault();
+  e.target.reset();
+  rain(20,"🐟");
+  openModal("🐟","Добро пожаловать на льдину!","Теперь ты официально тюлень. Первый урок: ложись и ничего не делай. Ты уже молодец.");
+});
+</script>
+</body>
+</html>
